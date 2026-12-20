@@ -1,0 +1,26 @@
+name: 테스트
+
+# PR과 작업 브랜치에서 파이프라인 테스트만 돌립니다(수집·배포·커밋 없음).
+on:
+  pull_request:
+  push:
+    branches-ignore: [main, claude/great-curie-vn1jvm]
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pytest
+      - run: python -m pytest -q
+      - name: 가상 샘플로 빌드 확인
+        run: |
+          python -m pipeline.build --fixture pipeline/fixtures/sample_sources.json \
+            --dojo pipeline/fixtures/sample_dojo.csv --overrides pipeline/fixtures/sample_overrides.csv \
+            --out /tmp/academies.json

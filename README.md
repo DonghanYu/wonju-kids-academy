@@ -23,6 +23,7 @@ web/        정적 모바일 웹 — GitHub Pages로 배포, 감성분석은 브
 data/raw/dojo/   체육도장업 CSV를 넣는 곳
 tests/      pytest
 .github/workflows/refresh.yml   매주 월 03:10(KST) 수집 → 배포
+.github/workflows/test.yml      PR·작업 브랜치에서 테스트와 가상 샘플 빌드만 실행
 run_local.bat   Windows PC에서 실데이터로 바로 열어 보기
 ```
 
