@@ -5,7 +5,8 @@ on:
     - cron: "10 18 * * 0"   # 매주 월요일 03:10 KST (교육청 데이터 주간 갱신에 맞춤)
   workflow_dispatch:
   push:
-    branches: [main]
+    # 기본 브랜치(claude/great-curie-vn1jvm)와 main에 push될 때 다시 배포합니다.
+    branches: [main, claude/great-curie-vn1jvm]
     paths: ["web/**", "pipeline/**", "data/raw/**", ".github/workflows/refresh.yml"]
 
 permissions:
